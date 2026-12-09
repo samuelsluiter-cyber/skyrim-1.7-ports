@@ -14,11 +14,13 @@ Every build below is:
 
 | Mod | Upstream / Nexus | License | What Was Fixed for 1.7.104 | Download (Release) |
 |---|---|---|---|---|
+| **Payload Interpreter** | [D7ry/PayloadInterpreter](https://github.com/D7ry/PayloadInterpreter) · [Nexus 65089](https://www.nexusmods.com/skyrimspecialedition/mods/65089) | MIT | CommonLibSSE-NG 13.1 rebuild + `ModActorValue` & `__cdecl` updates (fixes 1.7.x load error) | [**v1.0.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/PayloadInterpreter/releases/tag/v1.0.0-skyrim-1.7.104) |
 | **TK Dodge RE - Script Free** | [max-su-2019/TK_Dodge_RE](https://github.com/max-su-2019/TK_Dodge_RE) · [Nexus 56956](https://www.nexusmods.com/skyrimspecialedition/mods/56956) | MIT | CommonLibSSE-NG 13.1 + **1.7.99+ `SprintHandler::ProcessButton` vtable shift fix** (`0x04` → `0x06`) + runtime-safe accessors | [**v0.4.9-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/TK_Dodge_RE/releases/tag/v0.4.9-skyrim-1.7.104) |
 | **Quest Journal Overhaul** | [jpsteel/skyrim-questjournal](https://github.com/jpsteel/skyrim-questjournal) · [Nexus 141295](https://www.nexusmods.com/skyrimspecialedition/mods/141295) | GPL-3.0 | CommonLibSSE-NG 13.1 + **SKSE 2.3.x self-loading translation fix** (fixes raw `$QUESTS` / `$SHOW_MAP` UI keys) | [**v1.2.0-skyrim-1.7.104-r2**](https://github.com/samuelsluiter-cyber/skyrim-questjournal/releases/tag/v1.2.0-skyrim-1.7.104-r2) |
 | **Skyrim Character Sheet** | [mlthelama/SkyrimCharacterSheet](https://github.com/mlthelama/SkyrimCharacterSheet) · [Nexus 56069](https://www.nexusmods.com/skyrimspecialedition/mods/56069) | GPL-3.0 | CommonLibSSE-NG 13.1 + **1.7.99+ `RE::MenuEventHandlerEx` migration** (fixes `ProcessButton` vtable shift `0x05` → `0x07`) | [**v1.1.4-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/SkyrimCharacterSheet/releases/tag/v1.1.4-skyrim-1.7.104) |
 | **Sure of Stealing Expanded** | [AirWolf359/SureOfStealing](https://github.com/AirWolf359/SureOfStealing) · [Nexus 93682](https://www.nexusmods.com/skyrimspecialedition/mods/93682) | GPL-3.0 | Rebuilt v2.0.0 against CommonLibSSE-NG 13.1 (all 4 activation/pickup vfunc hooks verified live) | [**v2.0.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/SureOfStealing/releases/tag/v2.0.0-skyrim-1.7.104) |
 | **Take a Peek (`keyholepeekmenu`)** | [SeaSparrowOG/jayserpa-take-a-peek-imenu-ng](https://github.com/SeaSparrowOG/jayserpa-take-a-peek-imenu-ng) · [Nexus 66908](https://www.nexusmods.com/skyrimspecialedition/mods/66908) | Apache-2.0 | Rebuilt v1.4.0 against CommonLibSSE-NG 13.1 (`SKSEPluginLoad`, preserves custom logger, case-safe includes) | [**v1.4.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/jayserpa-take-a-peek-imenu-ng/releases/tag/v1.4.0-skyrim-1.7.104) |
+| **A Closer Look NG** | [WaterFace/ACloserLook-NG](https://github.com/WaterFace/ACloserLook-NG) · [Nexus 76067](https://www.nexusmods.com/skyrimspecialedition/mods/76067) | MIT | Rebuilt v1.0.0 against CommonLibSSE-NG 13.1 (all 3 camera state hooks + Papyrus class verified live) | [**v1.0.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/ACloserLook-NG/releases/tag/v1.0.0-skyrim-1.7.104) |
 
 ### Installation
 1. Install the original mod from Nexus Mods as usual (for meshes, scripts, SWFs, ESPs, and translations).
@@ -57,11 +59,13 @@ Every DLL here was built without Windows or Visual Studio using LLVM (`clang-cl`
 
 | DLL | SHA-256 |
 |---|---|
+| `PayloadInterpreter.dll` | `d99c42c5a5c5c70dd05ecb63d2a4df9c68fb9a607c3a63d4e91452855196d760` |
 | `TK_Dodge_RE.dll` | `2b9637d7569c4b1e7e355723f0c8cf93000a8ab72e9576a31e8b174c7561aea9` |
 | `QuestJournalOverhaul.dll` (r2) | `43a4d12ace8468ef6d8a1c8884d94894c6ef450f8da5577cf1d786a14d618905` |
 | `SkyrimCharacterSheet.dll` | `a6d8da9355087cd77dd535fd8491c1f6976a6c883d399248aef6af2fbd6dbe69` |
 | `SureOfStealing.dll` | `8a92ea4b9deba70c8f07a167b1ef9532b06b5e613ed200bbe1c19685b6d2e0dc` |
 | `keyholepeekmenu.dll` | `e5cc3259c833c06329c3ae1a457e74bf026d0455c02dfe13438457018180e21f` |
+| `ACloserLook-NG.dll` | `38835a0f1a0ab588f8a37f4306d3cf4697d5c267e631ece59ba276c3c1fef56c` |
 
 ---
 
@@ -69,4 +73,4 @@ Every DLL here was built without Windows or Visual Studio using LLVM (`clang-cl`
 
 Missing an open-source SKSE plugin on Skyrim 1.7.104? Open an [Issue](https://github.com/samuelsluiter-cyber/skyrim-1.7-ports/issues) with the Nexus link and upstream GitHub repository (must have a permissive/GPL open-source license and use CommonLibSSE / Address Library).
 
-All credit for the mods themselves goes to their respective original authors.
+All credit for the mods themselves goes to their respective original authors. Maintained by [Samuel Sluiter](https://samuelsluiter-cyber.github.io/) ([`@samuelsluiter-cyber`](https://github.com/samuelsluiter-cyber)).
