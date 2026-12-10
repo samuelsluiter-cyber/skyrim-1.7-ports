@@ -19,10 +19,12 @@ Every build below is:
 | **TK Dodge RE - Script Free** | [max-su-2019/TK_Dodge_RE](https://github.com/max-su-2019/TK_Dodge_RE) · [Nexus 56956](https://www.nexusmods.com/skyrimspecialedition/mods/56956) | MIT | CommonLibSSE-NG 13.1 + **1.7.99+ `SprintHandler::ProcessButton` vtable shift fix** (`0x04` → `0x06`) + runtime-safe accessors | [**v0.4.9-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/TK_Dodge_RE/releases/tag/v0.4.9-skyrim-1.7.104) |
 | **Quest Journal Overhaul** | [jpsteel/skyrim-questjournal](https://github.com/jpsteel/skyrim-questjournal) · [Nexus 141295](https://www.nexusmods.com/skyrimspecialedition/mods/141295) | GPL-3.0 | CommonLibSSE-NG 13.1 + **SKSE 2.3.x self-loading translation fix** (fixes raw `$QUESTS` / `$SHOW_MAP` UI keys) | [**v1.2.0-skyrim-1.7.104-r2**](https://github.com/samuelsluiter-cyber/skyrim-questjournal/releases/tag/v1.2.0-skyrim-1.7.104-r2) |
 | **Skyrim Character Sheet** | [mlthelama/SkyrimCharacterSheet](https://github.com/mlthelama/SkyrimCharacterSheet) · [Nexus 56069](https://www.nexusmods.com/skyrimspecialedition/mods/56069) | GPL-3.0 | **Merged upstream ([PR #46](https://github.com/mlthelama/SkyrimCharacterSheet/pull/46))!** `RE::MenuEventHandlerEx` 1.7.99+ fix — official **v1.1.5.1** live-verified on 1.7.104 | [**Official v1.1.5.1 (Upstream)**](https://github.com/mlthelama/SkyrimCharacterSheet/releases/tag/1.1.5.1) |
+| **Dual Wield Parrying SKSE** | [DennisSoemers/DualWieldParryingSKSE](https://github.com/DennisSoemers/DualWieldParryingSKSE) · [Nexus 85505](https://www.nexusmods.com/skyrimspecialedition/mods/85505) | Apache-2.0 | CommonLibSSE-NG 13.1 rebuild + runtime-safe keyboard state check (verified live on 1.7.104) | [**v1.7.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/DualWieldParryingSKSE/releases/tag/v1.7.0-skyrim-1.7.104) |
 | **Glow Be Gone SKSE Updated** | [gottyduke/GlowBeGoneSSE](https://github.com/gottyduke/GlowBeGoneSSE) · [Nexus 34148](https://www.nexusmods.com/skyrimspecialedition/mods/34148) | MIT | CommonLibSSE-NG 13.1 rebuild + `ForEachResult` & `AddTask` lambda updates (`LoadGame` hooks verified live) | [**v1.4.2-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/GlowBeGoneSSE/releases/tag/v1.4.2-skyrim-1.7.104) |
 | **Sure of Stealing Expanded** | [AirWolf359/SureOfStealing](https://github.com/AirWolf359/SureOfStealing) · [Nexus 93682](https://www.nexusmods.com/skyrimspecialedition/mods/93682) | GPL-3.0 | Rebuilt v2.0.0 against CommonLibSSE-NG 13.1 (all 4 activation/pickup vfunc hooks verified live) | [**v2.0.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/SureOfStealing/releases/tag/v2.0.0-skyrim-1.7.104) |
 | **Take a Peek (`keyholepeekmenu`)** | [SeaSparrowOG/jayserpa-take-a-peek-imenu-ng](https://github.com/SeaSparrowOG/jayserpa-take-a-peek-imenu-ng) · [Nexus 66908](https://www.nexusmods.com/skyrimspecialedition/mods/66908) | Apache-2.0 | Rebuilt v1.4.0 against CommonLibSSE-NG 13.1 (`SKSEPluginLoad`, preserves custom logger, case-safe includes) | [**v1.4.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/jayserpa-take-a-peek-imenu-ng/releases/tag/v1.4.0-skyrim-1.7.104) |
 | **A Closer Look NG** | [WaterFace/ACloserLook-NG](https://github.com/WaterFace/ACloserLook-NG) · [Nexus 76067](https://www.nexusmods.com/skyrimspecialedition/mods/76067) | MIT | Rebuilt v1.0.0 against CommonLibSSE-NG 13.1 (all 3 camera state hooks + Papyrus class verified live) | [**v1.0.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/ACloserLook-NG/releases/tag/v1.0.0-skyrim-1.7.104) |
+| **Dialogue More NPC Info** | [mlthelama/DialogueMoreNPCInfo](https://github.com/mlthelama/DialogueMoreNPCInfo) · [Nexus 71866](https://www.nexusmods.com/skyrimspecialedition/mods/71866) | GPL-3.0 | CommonLibSSE-NG 13.1 rebuild + runtime-safe `RE::VTABLE_DialogueMenu[0]` (replaces hardcoded AE ID) | [**v1.0.8-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/DialogueMoreNPCInfo/releases/tag/v1.0.8-skyrim-1.7.104) |
 
 ### Installation
 1. Install the original mod from Nexus Mods as usual (for meshes, scripts, SWFs, ESPs, and translations).
@@ -66,10 +68,12 @@ Every DLL here was built without Windows or Visual Studio using LLVM (`clang-cl`
 | `TK_Dodge_RE.dll` | `2b9637d7569c4b1e7e355723f0c8cf93000a8ab72e9576a31e8b174c7561aea9` |
 | `QuestJournalOverhaul.dll` (r2) | `43a4d12ace8468ef6d8a1c8884d94894c6ef450f8da5577cf1d786a14d618905` |
 | `SkyrimCharacterSheet.dll` (fork v1.1.4; use official v1.1.5.1 upstream) | `a6d8da9355087cd77dd535fd8491c1f6976a6c883d399248aef6af2fbd6dbe69` |
+| `DualWieldParryingSKSE.dll` | `180ee9cfa6f26484e43aaeb69e157de4a4330f9b3a0b7f8c8e6b0a3434cc267a` |
 | `GlowBeGoneSSE.dll` | `b852845519a3e4919c896aaa556424781a748b3a84d8a139fde4b6eebf51098e` |
 | `SureOfStealing.dll` | `8a92ea4b9deba70c8f07a167b1ef9532b06b5e613ed200bbe1c19685b6d2e0dc` |
 | `keyholepeekmenu.dll` | `e5cc3259c833c06329c3ae1a457e74bf026d0455c02dfe13438457018180e21f` |
 | `ACloserLook-NG.dll` | `38835a0f1a0ab588f8a37f4306d3cf4697d5c267e631ece59ba276c3c1fef56c` |
+| `DialogueMoreNPCInfo.dll` | `064da4508570d71d01267f342ffa40135db7c0fab70aa64b5c0a606f95d2dabf` |
 
 ---
 
