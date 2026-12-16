@@ -25,6 +25,8 @@ Every build below is:
 | **Take a Peek (`keyholepeekmenu`)** | [SeaSparrowOG/jayserpa-take-a-peek-imenu-ng](https://github.com/SeaSparrowOG/jayserpa-take-a-peek-imenu-ng) · [Nexus 66908](https://www.nexusmods.com/skyrimspecialedition/mods/66908) | Apache-2.0 | Rebuilt v1.4.0 against CommonLibSSE-NG 13.1 (`SKSEPluginLoad`, preserves custom logger, case-safe includes) | [**v1.4.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/jayserpa-take-a-peek-imenu-ng/releases/tag/v1.4.0-skyrim-1.7.104) |
 | **A Closer Look NG** | [WaterFace/ACloserLook-NG](https://github.com/WaterFace/ACloserLook-NG) · [Nexus 76067](https://www.nexusmods.com/skyrimspecialedition/mods/76067) | MIT | Rebuilt v1.0.0 against CommonLibSSE-NG 13.1 (all 3 camera state hooks + Papyrus class verified live) | [**v1.0.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/ACloserLook-NG/releases/tag/v1.0.0-skyrim-1.7.104) |
 | **Dialogue More NPC Info** | [mlthelama/DialogueMoreNPCInfo](https://github.com/mlthelama/DialogueMoreNPCInfo) · [Nexus 71866](https://www.nexusmods.com/skyrimspecialedition/mods/71866) | GPL-3.0 | **Merged upstream ([PR #16](https://github.com/mlthelama/DialogueMoreNPCInfo/pull/16))!** CommonLibSSE-NG 13.1 + runtime-safe `RE::VTABLE_DialogueMenu[0]` — official **v1.0.9.2** released | [**Official v1.0.9.2 (Upstream)**](https://github.com/mlthelama/DialogueMoreNPCInfo/releases/tag/1.0.9.2) |
+| **Sky Reflection Fix** | [doodlum/SkyReflectionFix](https://github.com/doodlum/SkyReflectionFix) · [Nexus 74067](https://www.nexusmods.com/skyrimspecialedition/mods/74067) | GPL-3.0 | CommonLibSSE-NG 13.1 rebuild; verified `TESWaterReflections::Update + 0x1CA` (`32160` → `37771`) byte-exact & live on 1.7.104 | [**v1.0.1-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/SkyReflectionFix/releases/tag/v1.0.1-skyrim-1.7.104) |
+| **Shadow Boost** | [doodlum/skyrim-shadow-boost](https://github.com/doodlum/skyrim-shadow-boost) · [Nexus 73133](https://www.nexusmods.com/skyrimspecialedition/mods/73133) | GPL-3.0 | CommonLibSSE-NG 13.1 rebuild + single `AllocTrampoline(64)` fix (prevents 13.1 double-alloc crash); both call hooks + `Init3D` DXGI detour verified live on 1.7.104 | [**v1.3.0-skyrim-1.7.104**](https://github.com/samuelsluiter-cyber/skyrim-shadow-boost/releases/tag/v1.3.0-skyrim-1.7.104) |
 
 ### Installation
 1. Install the original mod from Nexus Mods as usual (for meshes, scripts, SWFs, ESPs, and translations).
@@ -74,6 +76,8 @@ Every DLL here was built without Windows or Visual Studio using LLVM (`clang-cl`
 | `keyholepeekmenu.dll` | `e5cc3259c833c06329c3ae1a457e74bf026d0455c02dfe13438457018180e21f` |
 | `ACloserLook-NG.dll` | `38835a0f1a0ab588f8a37f4306d3cf4697d5c267e631ece59ba276c3c1fef56c` |
 | `DialogueMoreNPCInfo.dll` (fork v1.0.8; use official v1.0.9.2 upstream) | `064da4508570d71d01267f342ffa40135db7c0fab70aa64b5c0a606f95d2dabf` |
+| `SkyReflectionFix.dll` | `136eb7f5ba90e7b2791a7250b9df7597e0a84fb8118c7f8a8c4bd2ab6e5626c1` |
+| `ShadowBoost.dll` | `06a5874483810687645bb6d7907b13694e4b1dae64794fb0329d5a106fc9a674` |
 
 ---
 
